@@ -1,0 +1,22 @@
+# Environment & Secrets (NEVER commit real API credentials)
+.env
+.env.local
+.env.*.local
+
+# Python & Local DB Runtime
+__pycache__/
+*.py[cod]
+*$py.class
+*.db
+driversafe.db
+driversafe.db-wal
+driversafe.db-shm
+
+# Arduino Build Artifacts
+smart_driver_firmware/build/
+*.hex
+*.elf
+
+# Runtime Profile Picture Uploads
+uploads/avatars/*
+!uploads/avatars/.gitkeep

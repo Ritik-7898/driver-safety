@@ -1,0 +1,974 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  --ds-bg: #F5F7FB;
+  --ds-card: #FFFFFF;
+  --ds-sidebar: #FFFFFF;
+  --ds-text: #172033;
+  --ds-text-muted: #64748B;
+  --ds-border: #E2E8F0;
+  --ds-primary: #2563EB;
+  --ds-success: #16A34A;
+  --ds-warning: #EA580C;
+  --ds-critical: #DC2626;
+  --ds-offline: #64748B;
+  --ds-connecting: #2563EB;
+  --ds-input-bg: #F5F7FB;
+  --ds-disabled-bg: #F1F5F9;
+  --ds-hover-bg: #F1F5F9;
+}
+
+html.dark {
+  color-scheme: dark;
+  --ds-bg: #0B1220;
+  --ds-card: #111827;
+  --ds-sidebar: #0F172A;
+  --ds-text: #F8FAFC;
+  --ds-text-muted: #94A3B8;
+  --ds-border: #263244;
+  --ds-primary: #3B82F6;
+  --ds-success: #22C55E;
+  --ds-warning: #FB923C;
+  --ds-critical: #F87171;
+  --ds-offline: #94A3B8;
+  --ds-connecting: #60A5FA;
+  --ds-input-bg: #0B1220;
+  --ds-disabled-bg: #162032;
+  --ds-hover-bg: #1E293B;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--ds-bg);
+  color: var(--ds-text);
+  transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1), color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Smooth surface theme transitions */
+header, aside, main, footer, .ds-surface-transition,
+.bg-white, .bg-\[\#F5F7FB\], .border-\[\#E2E8F0\] {
+  transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+              color 180ms ease;
+}
+
+/* Dark Mode semantic token mapping across existing dashboard surfaces */
+html.dark .ds-app-shell {
+  background-color: #0B1220 !important;
+  color: #F8FAFC !important;
+}
+
+html.dark header,
+html.dark footer,
+html.dark .bg-white,
+html.dark .bg-white\/95,
+html.dark .bg-white\/90 {
+  background-color: #111827 !important;
+}
+
+html.dark aside,
+html.dark aside.bg-white,
+html.dark aside > div:first-child,
+html.dark .ds-sidebar-panel,
+html.dark .ds-sidebar-panel.bg-white {
+  background-color: #0F172A !important;
+  border-color: #263244 !important;
+}
+
+html.dark .bg-\[\#F5F7FB\] {
+  background-color: #0B1220 !important;
+}
+
+html.dark .bg-slate-50,
+html.dark .bg-slate-100 {
+  background-color: #162032 !important;
+}
+
+html.dark .bg-slate-200 {
+  background-color: #263244 !important;
+}
+
+html.dark .text-\[\#172033\],
+html.dark .text-slate-900,
+html.dark .text-slate-800 {
+  color: #F8FAFC !important;
+}
+
+html.dark .text-\[\#64748B\],
+html.dark .text-slate-600,
+html.dark .text-slate-500 {
+  color: #94A3B8 !important;
+}
+
+html.dark .text-slate-300 {
+  color: #475569 !important;
+}
+
+html.dark .border-\[\#E2E8F0\],
+html.dark .border-slate-200,
+html.dark .border-slate-300,
+html.dark .divide-\[\#E2E8F0\] > :not([hidden]) ~ :not([hidden]) {
+  border-color: #263244 !important;
+}
+
+html.dark .text-\[\#2563EB\],
+html.dark .text-blue-700,
+html.dark .text-blue-600 {
+  color: #3B82F6 !important;
+}
+
+html.dark .bg-\[\#2563EB\] {
+  background-color: #3B82F6 !important;
+  color: #FFFFFF !important;
+}
+
+html.dark .border-\[\#2563EB\],
+html.dark .border-blue-600 {
+  border-color: #3B82F6 !important;
+}
+
+html.dark .text-\[\#16A34A\],
+html.dark .text-emerald-700 {
+  color: #22C55E !important;
+}
+
+html.dark span.bg-\[\#16A34A\] {
+  background-color: #22C55E !important;
+}
+
+html.dark .text-\[\#F59E0B\],
+html.dark .text-\[\#D97706\],
+html.dark .text-amber-700,
+html.dark .text-amber-800,
+html.dark .text-amber-900 {
+  color: #FBBF24 !important;
+}
+
+html.dark span.bg-\[\#F59E0B\] {
+  background-color: #FBBF24 !important;
+}
+
+html.dark .text-\[\#DC2626\],
+html.dark .text-red-700 {
+  color: #F87171 !important;
+}
+
+html.dark span.bg-\[\#DC2626\] {
+  background-color: #F87171 !important;
+}
+
+html.dark .bg-blue-50,
+html.dark .bg-blue-50\/80,
+html.dark .bg-blue-50\/90,
+html.dark .bg-blue-50\/40,
+html.dark .bg-blue-100 {
+  background-color: rgba(59, 130, 246, 0.14) !important;
+}
+
+html.dark .border-blue-100,
+html.dark .border-blue-200 {
+  border-color: rgba(59, 130, 246, 0.35) !important;
+}
+
+html.dark .bg-emerald-50,
+html.dark .bg-emerald-50\/80,
+html.dark .bg-emerald-100 {
+  background-color: rgba(34, 197, 94, 0.13) !important;
+}
+
+html.dark .border-emerald-200 {
+  border-color: rgba(34, 197, 94, 0.35) !important;
+}
+
+html.dark .bg-amber-50,
+html.dark .bg-amber-50\/70,
+html.dark .bg-amber-50\/90,
+html.dark .bg-amber-100 {
+  background-color: rgba(251, 191, 36, 0.13) !important;
+}
+
+html.dark .border-amber-200 {
+  border-color: rgba(251, 191, 36, 0.35) !important;
+}
+
+html.dark .bg-red-50,
+html.dark .bg-red-50\/50,
+html.dark .bg-red-50\/90,
+html.dark .bg-red-100 {
+  background-color: rgba(248, 113, 113, 0.13) !important;
+}
+
+html.dark .border-red-200 {
+  border-color: rgba(248, 113, 113, 0.35) !important;
+}
+
+html.dark input:not([type="checkbox"]):not([type="range"]),
+html.dark select,
+html.dark textarea {
+  background-color: #0B1220 !important;
+  color: #F8FAFC !important;
+  border-color: #263244 !important;
+}
+
+html.dark input:disabled,
+html.dark input[readonly],
+html.dark select:disabled {
+  background-color: #162032 !important;
+  color: #94A3B8 !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #64748B !important;
+}
+
+html.dark .hover\:bg-\[\#F5F7FB\]:hover,
+html.dark .hover\:bg-slate-50:hover,
+html.dark .hover\:bg-slate-100:hover,
+html.dark .hover\:bg-slate-100\/90:hover,
+html.dark .hover\:bg-slate-200\/70:hover,
+html.dark .hover\:bg-slate-200\/60:hover {
+  background-color: #1E293B !important;
+}
+
+html.dark .hover\:bg-blue-50:hover,
+html.dark .hover\:bg-blue-100:hover {
+  background-color: rgba(59, 130, 246, 0.2) !important;
+}
+
+html.dark .hover\:bg-red-50:hover {
+  background-color: rgba(248, 113, 113, 0.18) !important;
+}
+
+html.dark .hover\:text-\[\#172033\]:hover,
+html.dark .hover\:text-slate-900:hover,
+html.dark .hover\:text-slate-800:hover {
+  color: #F8FAFC !important;
+}
+
+html.dark .leaflet-container {
+  background: #0B1220 !important;
+}
+
+/* Subtle panel, language pill & icon animations */
+@keyframes dsPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ds-panel-animate {
+  animation: dsPanelIn 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.ds-lang-thumb {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ds-theme-card {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 180ms ease,
+              background-color 180ms ease,
+              box-shadow 180ms ease;
+}
+
+.ds-theme-card:hover {
+  transform: translateY(-1px);
+}
+
+.ds-icon-transition {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms ease;
+}
+
+/* Tabular figures for sensor telemetry */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom realistic physical 16x2 dot-matrix LCD mirror styling */
+.lcd-bezel {
+  background: linear-gradient(145deg, #1e293b, #0f172a);
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.1), 0 4px 12px rgba(0, 0, 0, 0.15);
+  border: 3px solid #334155;
+}
+
+.lcd-screen-blue {
+  background: #001a33;
+  color: #7dd3fc;
+  text-shadow: 0 0 6px rgba(125, 211, 252, 0.6);
+  box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.85);
+  border: 3px solid #0c4a6e;
+}
+
+.lcd-screen-green {
+  background: #0d230e;
+  color: #4ade80;
+  text-shadow: 0 0 6px rgba(74, 222, 128, 0.6);
+  box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.85);
+  border: 3px solid #14532d;
+}
+
+.lcd-pixel-grid {
+  background-size: 3px 3px;
+  background-image: linear-gradient(to right, rgba(0, 0, 0, 0.25) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.25) 1px, transparent 1px);
+}
+
+/* Subtle motor spin animation */
+@keyframes spin-cw {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-motor {
+  animation: spin-cw 0.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .spin-motor, .ds-panel-animate {
+    animation: none !important;
+  }
+  .ds-theme-card:hover {
+    transform: none !important;
+  }
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: #0B1220;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 3px;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #263244;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* ============================================================================
+   SMART COLOR INDICATOR SYSTEM (SAFE / WARNING / CRITICAL / OFFLINE / CONNECTING)
+   Soft, accessible Light & Dark mode contrast with gentle transitions (no jarring flicker)
+   ============================================================================ */
+
+.ds-status-pill,
+.ds-status-surface,
+.ds-status-icon,
+.ds-status-dot,
+.ds-status-bar {
+  transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+              color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* SAFE — Green */
+.ds-status-safe {
+  background-color: #ECFDF5 !important;
+  color: #15803D !important;
+  border-color: #BBF7D0 !important;
+}
+html.dark .ds-status-safe {
+  background-color: rgba(34, 197, 94, 0.14) !important;
+  color: #4ADE80 !important;
+  border-color: rgba(34, 197, 94, 0.38) !important;
+}
+.ds-surface-safe {
+  background-color: #F6FEF9 !important;
+  border-color: #BBF7D0 !important;
+}
+html.dark .ds-surface-safe {
+  background-color: rgba(22, 163, 74, 0.10) !important;
+  border-color: rgba(34, 197, 94, 0.34) !important;
+}
+.ds-icon-safe {
+  background-color: #DCFCE7 !important;
+  color: #15803D !important;
+  border-color: #BBF7D0 !important;
+}
+html.dark .ds-icon-safe {
+  background-color: rgba(34, 197, 94, 0.18) !important;
+  color: #4ADE80 !important;
+  border-color: rgba(34, 197, 94, 0.35) !important;
+}
+.ds-dot-safe {
+  background-color: #16A34A !important;
+}
+html.dark .ds-dot-safe {
+  background-color: #22C55E !important;
+}
+.ds-text-safe {
+  color: #15803D !important;
+}
+html.dark .ds-text-safe {
+  color: #4ADE80 !important;
+}
+.ds-bar-safe {
+  background-color: #16A34A !important;
+}
+html.dark .ds-bar-safe {
+  background-color: #22C55E !important;
+}
+
+/* WARNING — Orange */
+.ds-status-warning {
+  background-color: #FFF7ED !important;
+  color: #C2410C !important;
+  border-color: #FED7AA !important;
+}
+html.dark .ds-status-warning {
+  background-color: rgba(249, 115, 22, 0.16) !important;
+  color: #FB923C !important;
+  border-color: rgba(251, 146, 60, 0.40) !important;
+}
+.ds-surface-warning {
+  background-color: #FFF7ED !important;
+  border-color: #FDBA74 !important;
+}
+html.dark .ds-surface-warning {
+  background-color: rgba(249, 115, 22, 0.12) !important;
+  border-color: rgba(251, 146, 60, 0.38) !important;
+}
+.ds-icon-warning {
+  background-color: #FFEDD5 !important;
+  color: #EA580C !important;
+  border-color: #FED7AA !important;
+}
+html.dark .ds-icon-warning {
+  background-color: rgba(249, 115, 22, 0.20) !important;
+  color: #FB923C !important;
+  border-color: rgba(251, 146, 60, 0.38) !important;
+}
+.ds-dot-warning {
+  background-color: #EA580C !important;
+}
+html.dark .ds-dot-warning {
+  background-color: #FB923C !important;
+}
+.ds-text-warning {
+  color: #C2410C !important;
+}
+html.dark .ds-text-warning {
+  color: #FB923C !important;
+}
+.ds-bar-warning {
+  background-color: #EA580C !important;
+}
+html.dark .ds-bar-warning {
+  background-color: #FB923C !important;
+}
+
+/* CRITICAL — Red */
+.ds-status-critical {
+  background-color: #FEF2F2 !important;
+  color: #B91C1C !important;
+  border-color: #FECACA !important;
+}
+html.dark .ds-status-critical {
+  background-color: rgba(239, 68, 68, 0.16) !important;
+  color: #F87171 !important;
+  border-color: rgba(248, 113, 113, 0.40) !important;
+}
+.ds-surface-critical {
+  background-color: #FEF2F2 !important;
+  border-color: #FCA5A5 !important;
+}
+html.dark .ds-surface-critical {
+  background-color: rgba(239, 68, 68, 0.13) !important;
+  border-color: rgba(248, 113, 113, 0.40) !important;
+}
+.ds-icon-critical {
+  background-color: #FEE2E2 !important;
+  color: #DC2626 !important;
+  border-color: #FECACA !important;
+}
+html.dark .ds-icon-critical {
+  background-color: rgba(239, 68, 68, 0.20) !important;
+  color: #F87171 !important;
+  border-color: rgba(248, 113, 113, 0.38) !important;
+}
+.ds-dot-critical {
+  background-color: #DC2626 !important;
+}
+html.dark .ds-dot-critical {
+  background-color: #F87171 !important;
+}
+.ds-text-critical {
+  color: #B91C1C !important;
+}
+html.dark .ds-text-critical {
+  color: #F87171 !important;
+}
+.ds-bar-critical {
+  background-color: #DC2626 !important;
+}
+html.dark .ds-bar-critical {
+  background-color: #F87171 !important;
+}
+
+/* OFFLINE — Grey */
+.ds-status-offline {
+  background-color: #F1F5F9 !important;
+  color: #475569 !important;
+  border-color: #CBD5E1 !important;
+}
+html.dark .ds-status-offline {
+  background-color: rgba(148, 163, 184, 0.14) !important;
+  color: #CBD5E1 !important;
+  border-color: rgba(148, 163, 184, 0.32) !important;
+}
+.ds-surface-offline {
+  background-color: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+}
+html.dark .ds-surface-offline {
+  background-color: #111827 !important;
+  border-color: #263244 !important;
+}
+.ds-surface-offline-muted {
+  background-color: #F8FAFC !important;
+  border-color: #E2E8F0 !important;
+}
+html.dark .ds-surface-offline-muted {
+  background-color: #0F172A !important;
+  border-color: #263244 !important;
+}
+.ds-icon-offline {
+  background-color: #F1F5F9 !important;
+  color: #64748B !important;
+  border-color: #E2E8F0 !important;
+}
+html.dark .ds-icon-offline {
+  background-color: #1E293B !important;
+  color: #94A3B8 !important;
+  border-color: #334155 !important;
+}
+.ds-dot-offline {
+  background-color: #94A3B8 !important;
+}
+html.dark .ds-dot-offline {
+  background-color: #64748B !important;
+}
+.ds-text-offline {
+  color: #64748B !important;
+}
+html.dark .ds-text-offline {
+  color: #94A3B8 !important;
+}
+.ds-bar-offline {
+  background-color: #94A3B8 !important;
+}
+html.dark .ds-bar-offline {
+  background-color: #64748B !important;
+}
+
+/* CONNECTING — Blue */
+.ds-status-connecting {
+  background-color: #EFF6FF !important;
+  color: #1D4ED8 !important;
+  border-color: #BFDBFE !important;
+}
+html.dark .ds-status-connecting {
+  background-color: rgba(59, 130, 246, 0.16) !important;
+  color: #60A5FA !important;
+  border-color: rgba(96, 165, 250, 0.38) !important;
+}
+.ds-surface-connecting {
+  background-color: #EFF6FF !important;
+  border-color: #93C5FD !important;
+}
+html.dark .ds-surface-connecting {
+  background-color: rgba(59, 130, 246, 0.12) !important;
+  border-color: rgba(96, 165, 250, 0.36) !important;
+}
+.ds-icon-connecting {
+  background-color: #DBEAFE !important;
+  color: #2563EB !important;
+  border-color: #BFDBFE !important;
+}
+html.dark .ds-icon-connecting {
+  background-color: rgba(59, 130, 246, 0.20) !important;
+  color: #60A5FA !important;
+  border-color: rgba(96, 165, 250, 0.38) !important;
+}
+.ds-dot-connecting {
+  background-color: #2563EB !important;
+}
+html.dark .ds-dot-connecting {
+  background-color: #60A5FA !important;
+}
+.ds-text-connecting {
+  color: #1D4ED8 !important;
+}
+html.dark .ds-text-connecting {
+  color: #60A5FA !important;
+}
+.ds-bar-connecting {
+  background-color: #2563EB !important;
+}
+html.dark .ds-bar-connecting {
+  background-color: #3B82F6 !important;
+}
+
+/* ============================================================================
+   IMPROVEMENT 2: LIVE DATA ANIMATION SYSTEM
+   Subtle, GPU-composited animations with visibility & reduced-motion guards
+   ============================================================================ */
+
+/* 1. Hardware connection indicator pulses */
+@keyframes dsPulseLive {
+  0% {
+    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(22, 163, 74, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0);
+  }
+}
+
+@keyframes dsPulseConnecting {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.50);
+    opacity: 1;
+  }
+  55% {
+    box-shadow: 0 0 0 6px rgba(37, 99, 235, 0);
+    opacity: 0.72;
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0);
+    opacity: 1;
+  }
+}
+
+.ds-pulse-live {
+  animation: dsPulseLive 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.ds-pulse-connecting {
+  animation: dsPulseConnecting 1.35s ease-in-out infinite;
+}
+
+/* 2. Brief value change highlight (subtle halo, no jarring flicker) */
+@keyframes dsValueHighlight {
+  0% {
+    background-color: rgba(37, 99, 235, 0.14);
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0);
+  }
+}
+
+html.dark @keyframes dsValueHighlightDark {
+  0% {
+    background-color: rgba(96, 165, 250, 0.20);
+    box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.24);
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: 0 0 0 0 rgba(96, 165, 250, 0);
+  }
+}
+
+.ds-value-highlight {
+  border-radius: 0.375rem;
+  animation: dsValueHighlight 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.dark .ds-value-highlight {
+  animation: dsValueHighlight 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 3. Smooth sensor bar fill & ultrasonic radar glide transitions */
+.ds-bar-fill {
+  transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 200ms ease;
+  will-change: width;
+}
+
+.ds-radar-marker {
+  transition: bottom 340ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 220ms ease,
+              border-color 220ms ease;
+  will-change: bottom;
+}
+
+@keyframes dsRadarSweep {
+  0% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.35;
+  }
+  80% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}
+
+.ds-radar-sweep {
+  background: linear-gradient(to top, rgba(59, 130, 246, 0), rgba(59, 130, 246, 0.22), rgba(59, 130, 246, 0));
+  animation: dsRadarSweep 2.6s linear infinite;
+  pointer-events: none;
+}
+
+/* 4. Pause continuous animations when browser tab is hidden */
+body.ds-page-hidden .ds-pulse-live,
+body.ds-page-hidden .ds-pulse-connecting,
+body.ds-page-hidden .ds-radar-sweep,
+body.ds-page-hidden .spin-motor {
+  animation-play-state: paused !important;
+}
+
+/* 5. Strict reduced-motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .ds-pulse-live,
+  .ds-pulse-connecting,
+  .ds-radar-sweep,
+  .ds-value-highlight {
+    animation: none !important;
+  }
+  .ds-bar-fill,
+  .ds-radar-marker {
+    transition: none !important;
+  }
+}
+
+/* =========================================================
+   DriverSafe OS: Responsive Viewport Guard & Breakpoints
+   Mobile (320-480), Large Mobile (481-767), Tablet (768-1023),
+   Laptop (1024-1439), Desktop (1440+)
+   ========================================================= */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+.ds-app-shell {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.leaflet-container {
+  max-width: 100%;
+}
+
+/* Tablet breakpoint: slightly denser content cards without losing clarity */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .ds-status-bar {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* Mobile & Large Mobile (< 768px) ergonomic touch & card refinements */
+@media (max-width: 767px) {
+  .ds-status-bar {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  .ds-sidebar-panel {
+    max-width: calc(100vw - 3rem);
+  }
+}
+
+/* Compact Professional Sidebar & Merged Hub Tabs */
+.ds-nav-item {
+  transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+              color 150ms ease,
+              transform 150ms ease,
+              border-color 150ms ease,
+              box-shadow 150ms ease;
+}
+
+@media (hover: hover) {
+  .ds-nav-item:not(.ds-nav-item-active):hover {
+    transform: translateX(1.5px);
+  }
+}
+
+.ds-internal-tabs {
+  background-color: #F5F7FB;
+  border-color: #E2E8F0;
+}
+
+html.dark .ds-internal-tabs {
+  background-color: #0B1220 !important;
+  border-color: #263244 !important;
+}
+
+.ds-internal-tab-active {
+  background-color: #FFFFFF;
+  color: #2563EB;
+  border-color: #E2E8F0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+html.dark .ds-internal-tab-active {
+  background-color: #1E293B !important;
+  color: #60A5FA !important;
+  border-color: #334155 !important;
+}
+
+/* Narrow Mobile (320px - 480px) anti-cramp protection */
+@media (max-width: 480px) {
+  .ds-header-compact-btn {
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+  }
+
+  .leaflet-control-attribution {
+    font-size: 9px !important;
+    max-width: 70vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* Front-Facing Ultrasonic Radar Sweep & Pulse (Hardware Live Only) */
+@keyframes ds-radar-cone-sweep {
+  0%, 100% {
+    transform: rotate(-28deg);
+  }
+  50% {
+    transform: rotate(28deg);
+  }
+}
+
+@keyframes ds-radar-echo-pulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.ds-radar-sweep-arm {
+  transform-origin: 180px 198px;
+  animation: ds-radar-cone-sweep 3.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.ds-radar-sweep-paused {
+  animation: none !important;
+  transform: rotate(0deg);
+}
+
+.ds-radar-blip-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ds-radar-echo-pulse 1.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Smart Recommendations Semantic Severity Cards (Light + Dark) */
+.ds-rec-critical {
+  background-color: #FEF2F2;
+  border-color: #FECACA;
+  color: #991B1B;
+}
+html.dark .ds-rec-critical {
+  background-color: rgba(127, 29, 29, 0.28) !important;
+  border-color: rgba(248, 113, 113, 0.45) !important;
+  color: #FECACA !important;
+}
+
+.ds-rec-warning {
+  background-color: #FFFBEB;
+  border-color: #FDE68A;
+  color: #92400E;
+}
+html.dark .ds-rec-warning {
+  background-color: rgba(120, 53, 15, 0.28) !important;
+  border-color: rgba(251, 191, 36, 0.42) !important;
+  color: #FDE68A !important;
+}
+
+.ds-rec-info {
+  background-color: #EFF6FF;
+  border-color: #BFDBFE;
+  color: #1E40AF;
+}
+html.dark .ds-rec-info {
+  background-color: rgba(30, 58, 138, 0.28) !important;
+  border-color: rgba(96, 165, 250, 0.4) !important;
+  color: #BFDBFE !important;
+}
+
+.ds-rec-resolved {
+  background-color: #ECFDF5;
+  border-color: #A7F3D0;
+  color: #065F46;
+}
+html.dark .ds-rec-resolved {
+  background-color: rgba(6, 78, 59, 0.26) !important;
+  border-color: rgba(52, 211, 153, 0.4) !important;
+  color: #A7F3D0 !important;
+}
+
+.ds-rec-card {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms ease, border-color 180ms ease;
+}
+
+@media (hover: hover) {
+  .ds-rec-card:hover {
+    transform: translateY(-1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-radar-sweep-arm,
+  .ds-radar-blip-pulse {
+    animation: none !important;
+  }
+  .ds-rec-card {
+    transition: none !important;
+  }
+}
